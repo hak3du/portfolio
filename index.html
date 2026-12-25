@@ -719,6 +719,80 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:v
 @media(prefers-reduced-motion:reduce){
  #hero.hero-redesign .hero-art-panel:not(.hero-art-fg){transition:none!important;opacity:.88!important;transform:none!important}
 }</style>
+
+<style id="hero-editorial-refresh">
+/* Editorial hero refresh — replaces the previous profile-first hero and card constellation. */
+#hero.hero-editorial{position:relative;min-height:100svh;height:auto;overflow:hidden;isolation:isolate;background:#070b12;color:#e7edf3}
+#hero.hero-editorial::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse at 78% 42%,rgba(36,119,150,.18),transparent 43%),
+ linear-gradient(110deg,#070b12 0%,rgba(7,11,18,.98) 36%,rgba(7,11,18,.68) 62%,rgba(7,11,18,.25) 100%)}
+#hero.hero-editorial .hero-editorial-nav{position:absolute;z-index:20;inset:0 0 auto;min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.2rem clamp(1.25rem,5vw,5rem);border-bottom:1px solid rgba(180,211,226,.12);background:rgba(5,10,17,.38);backdrop-filter:blur(16px)}
+#hero.hero-editorial .hero-editorial-brand{display:flex;align-items:center;gap:.8rem;white-space:nowrap;font:600 .68rem/1 var(--mono);letter-spacing:.17em;color:#e7edf3}
+#hero.hero-editorial .hero-editorial-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(105,200,214,.55);color:#8edbe5;font:600 .72rem var(--disp);letter-spacing:-.04em}
+#hero.hero-editorial .hero-editorial-nav nav{display:flex;align-items:center;gap:clamp(.8rem,2vw,2rem)}
+#hero.hero-editorial .hero-editorial-nav nav a,#hero.hero-editorial .hero-editorial-connect{font:500 .59rem/1 var(--mono);letter-spacing:.14em;color:#aab8c5;transition:color .2s ease}
+#hero.hero-editorial .hero-editorial-nav nav a:hover,#hero.hero-editorial .hero-editorial-nav nav a.active,#hero.hero-editorial .hero-editorial-connect{color:#8edbe5}
+#hero.hero-editorial .hero-editorial-connect{white-space:nowrap;border:1px solid rgba(105,200,214,.4);padding:.8rem 1rem}
+#hero.hero-editorial .hero-editorial-connect span{margin-left:.5rem}
+#hero.hero-editorial .hero-editorial-copy{position:relative;z-index:12;width:min(57%,760px);min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(9rem,17vh,12rem) 0 8rem clamp(1.5rem,8vw,8rem)}
+#hero.hero-editorial .hero-kicker{font-size:clamp(.58rem,.8vw,.7rem);letter-spacing:.2em;color:#9bdce4;margin-bottom:1.8rem}
+#hero.hero-editorial .hero-title{font-size:clamp(3.5rem,7.3vw,7.8rem);line-height:.94;letter-spacing:-.075em;font-weight:600;max-width:10ch;color:#f0f4f7;margin:0 0 1.6rem}
+#hero.hero-editorial .hero-title span{display:block;margin-top:1.05rem;max-width:22ch;font-size:clamp(.85rem,1.45vw,1.28rem);line-height:1.5;letter-spacing:.16em;font-weight:500;color:#78d0dc}
+#hero.hero-editorial .hero-role{font-size:.62rem;line-height:1.8;letter-spacing:.16em;color:#c0ccd5;margin-bottom:1rem}
+#hero.hero-editorial .hero-lede{max-width:49ch;font-size:clamp(.94rem,1.2vw,1.08rem);line-height:1.9;color:#aebbc7}
+#hero.hero-editorial .hero-actions{justify-content:flex-start;gap:.8rem;margin-top:1.8rem}
+#hero.hero-editorial .hero-proof{display:flex;align-items:center;gap:.8rem;margin-top:2.2rem;font:500 .58rem var(--mono);letter-spacing:.18em;color:#8395a4}
+#hero.hero-editorial .hero-proof-line{display:block;width:34px;height:1px;background:#69c8d6}
+#hero.hero-editorial .hero-art{position:absolute;z-index:2;inset:12% 0 9% 47%;width:auto;height:auto;overflow:visible;background:none;isolation:isolate}
+#hero.hero-editorial .hero-art-panel:not(.hero-art-fg){display:block;position:absolute;overflow:hidden;border:0;border-radius:2px;background:#111c29;box-shadow:0 24px 70px rgba(0,0,0,.34);padding:0;opacity:1;transform:none;filter:saturate(.82);transition:transform .6s ease,filter .6s ease,opacity .6s ease}
+#hero.hero-editorial .hero-art-panel img{display:block;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform 1.2s cubic-bezier(.2,.75,.2,1),opacity .5s ease}
+#hero.hero-editorial .hero-art-mountains{left:17%;top:2%;width:63%;height:43%;z-index:1}
+#hero.hero-editorial .hero-art-city{left:2%;top:39%;width:49%;height:48%;z-index:2}
+#hero.hero-editorial .hero-art-code{left:51%;top:48%;width:42%;height:43%;z-index:3}
+#hero.hero-editorial .hero-art-panel:not(.hero-art-fg)::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,8,14,.78));pointer-events:none}
+#hero.hero-editorial .hero-image-caption{position:absolute;z-index:2;left:1rem;bottom:1rem;color:#e4edf2;font:500 .55rem var(--mono);letter-spacing:.14em;text-shadow:0 1px 10px #000}
+#hero.hero-editorial .hero-art-panel:hover,#hero.hero-editorial .hero-art-panel.is-selected{transform:translateY(-5px) scale(1.015);filter:saturate(1.08);outline:1px solid rgba(105,200,214,.7)}
+#hero.hero-editorial .hero-art-panel:hover img,#hero.hero-editorial .hero-art-panel.is-selected img{transform:scale(1.045);opacity:1}
+#hero.hero-editorial .hero-art-fg{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,#070b12 0%,rgba(7,11,18,.45) 17%,transparent 58%),linear-gradient(0deg,rgba(7,11,18,.5),transparent 25%,transparent 75%,rgba(7,11,18,.2))}
+#hero.hero-editorial .hero-editorial-bottom{position:absolute;z-index:15;left:clamp(1.5rem,5vw,5rem);right:clamp(1.5rem,5vw,5rem);bottom:2rem;display:flex;align-items:center;justify-content:space-between}
+#hero.hero-editorial .hero-location{font:500 .58rem var(--mono);letter-spacing:.14em;color:#91a2b1}
+#hero.hero-editorial .hero-scroll{display:flex;align-items:center;gap:.65rem;font:500 .56rem var(--mono);letter-spacing:.16em;color:#a6b4c0}
+#hero.hero-editorial .hero-scroll-line{width:34px;height:1px;background:#69c8d6}
+#hero.hero-editorial .hero-socials{display:flex;gap:.6rem}
+#hero.hero-editorial .hero-socials a{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(180,211,226,.2);border-radius:50%;font:600 .7rem var(--mono);color:#aebbc7}
+#hero.hero-editorial .hero-socials a:hover{border-color:#69c8d6;color:#8edbe5}
+:root.light #hero.hero-editorial{color:#edf3f6}
+@media(max-width:900px){
+ #hero.hero-editorial .hero-editorial-nav{gap:1rem;padding:1rem 1.2rem}
+ #hero.hero-editorial .hero-editorial-nav nav{gap:.8rem}
+ #hero.hero-editorial .hero-editorial-nav nav a{font-size:.52rem}
+ #hero.hero-editorial .hero-editorial-copy{width:65%;padding-left:2rem}
+ #hero.hero-editorial .hero-art{left:43%;opacity:.86}
+}
+@media(max-width:650px){
+ #hero.hero-editorial{min-height:900px;min-height:100svh}
+ #hero.hero-editorial .hero-editorial-nav{min-height:66px}
+ #hero.hero-editorial .hero-editorial-brand{font-size:.56rem;letter-spacing:.08em}
+ #hero.hero-editorial .hero-editorial-nav nav{display:none}
+ #hero.hero-editorial .hero-editorial-connect{font-size:.53rem;padding:.65rem}
+ #hero.hero-editorial .hero-editorial-copy{width:100%;min-height:100svh;padding:8.5rem 1.25rem 18rem;justify-content:flex-start}
+ #hero.hero-editorial .hero-title{font-size:clamp(3.25rem,14vw,5.2rem);max-width:9ch}
+ #hero.hero-editorial .hero-role{max-width:36ch}
+ #hero.hero-editorial .hero-lede{max-width:38ch}
+ #hero.hero-editorial .hero-actions{flex-wrap:wrap}
+ #hero.hero-editorial .hero-art{inset:auto 0 5.5rem 0;height:38vh;min-height:260px;opacity:.82}
+ #hero.hero-editorial .hero-art-mountains{left:24%;top:0;width:66%;height:55%}
+ #hero.hero-editorial .hero-art-city{left:3%;top:35%;width:48%;height:60%}
+ #hero.hero-editorial .hero-art-code{left:53%;top:42%;width:43%;height:53%}
+ #hero.hero-editorial .hero-editorial-bottom{left:1.25rem;right:1.25rem;bottom:1.2rem}
+ #hero.hero-editorial .hero-location{font-size:.5rem}
+ #hero.hero-editorial .hero-scroll{display:none}
+ #hero.hero-editorial .hero-socials a{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ #hero.hero-editorial .hero-art-panel,#hero.hero-editorial .hero-art-panel img{transition:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -747,79 +821,47 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:v
 </nav>
 
 <!-- ============ HERO ============ -->
-<header class="parallax hero-redesign" id="hero" aria-label="Introduction">
-  <div class="hero-art" aria-label="Interactive visual panels">
-    <div class="hero-art-panel hero-art-mountains" role="button" tabindex="0" aria-label="Select mountain landscape" aria-pressed="false"></div>
-    <div class="hero-art-panel hero-art-city" role="button" tabindex="0" aria-label="Select city skyline" aria-pressed="false"></div>
-    <div class="hero-art-panel hero-art-code" role="button" tabindex="0" aria-label="Select code and engineering" aria-pressed="false"></div>
-    <div class="hero-art-panel hero-art-globe" role="button" tabindex="0" aria-label="Select global network" aria-pressed="false"></div>
-    <div class="hero-art-panel hero-art-fg" aria-hidden="true"></div>
-    <div class="hero-art-grid" aria-hidden="true"></div>
-    <div class="hero-art-glow" aria-hidden="true"></div>
-  </div>
-
-  <div id="cyber-card-constellation" aria-label="Expandable cybersecurity capability cards">
-    <button id="gallery-visibility-toggle" type="button" aria-controls="cyber-card-constellation" aria-pressed="false">HIDE GALLERY <span aria-hidden="true">−</span></button>
-    <div class="cyber-orbit" aria-hidden="true"></div>
-    <div class="cyber-stack">
-      <button class="cyber-card" data-card="pqc" aria-expanded="false" type="button">
-        <span class="cyber-index">01 / CRYPTO</span><span class="cyber-icon" aria-hidden="true">⌘</span>
-        <strong>Post-Quantum</strong><small>AHE · PQC · cryptographic resilience</small>
-        <span class="cyber-detail"><span>Adaptive security layers and quantum-resistant system design.</span></span>
-      </button>
-      <button class="cyber-card" data-card="forensics" aria-expanded="false" type="button">
-        <span class="cyber-index">02 / DFIR</span><span class="cyber-icon" aria-hidden="true">⌁</span>
-        <strong>Digital Forensics</strong><small>Evidence · investigation · response</small>
-        <span class="cyber-detail"><span>Traceable evidence workflows, incident analysis and forensic triage.</span></span>
-      </button>
-      <button class="cyber-card" data-card="engineering" aria-expanded="false" type="button">
-        <span class="cyber-index">03 / BUILD</span><span class="cyber-icon" aria-hidden="true">⟡</span>
-        <strong>Security Engineering</strong><small>Code · cloud · zero trust</small>
-        <span class="cyber-detail"><span>Policy-as-code, secure APIs and practical defensive engineering.</span></span>
-      </button>
-      <button class="cyber-card" data-card="ai" aria-expanded="false" type="button">
-        <span class="cyber-index">04 / INTELLIGENCE</span><span class="cyber-icon" aria-hidden="true">◈</span>
-        <strong>AI Systems</strong><small>Automation · analysis · tooling</small>
-        <span class="cyber-detail"><span>Useful automation and intelligent workflows with human oversight.</span></span>
-      </button>
-      <button class="cyber-card" data-card="threat" aria-expanded="false" type="button">
-        <span class="cyber-index">05 / DETECT</span><span class="cyber-icon" aria-hidden="true">⌬</span>
-        <strong>Threat Research</strong><small>Detection · exposure · risk</small>
-        <span class="cyber-detail"><span>Detection logic, exposure mapping and prioritized remediation.</span></span>
-      </button>
-      <button class="cyber-card" data-card="global" aria-expanded="false" type="button">
-        <span class="cyber-index">06 / SYSTEMS</span><span class="cyber-icon" aria-hidden="true">⟁</span>
-        <strong>Global Systems</strong><small>Networks · APIs · resilience</small>
-        <span class="cyber-detail"><span>Connected software systems designed for reliability and scale.</span></span>
-      </button>
-    </div>
-    <div class="cyber-hint">Select a card to expand · click again to collapse</div>
-  </div>
-
-  <div class="hero-nav">
-    <a class="hero-brand" href="#hero" aria-label="Thabang Tony Ngoepe home"><span class="hero-mark">N</span><span>THABANG TONY NGOEPE</span></a>
+<!-- ============ REBUILT HERO ============ -->
+<header class="parallax hero-redesign hero-editorial" id="hero" aria-label="Introduction">
+  <div class="hero-editorial-nav">
+    <a class="hero-editorial-brand" href="#hero" aria-label="Thabang Tony Ngoepe home"><span class="hero-editorial-mark">TN</span><span>THABANG TONY NGOEPE</span></a>
     <nav aria-label="Main navigation">
-      <a class="active" href="#hero">HOME</a><a href="#ch-intro">ABOUT</a><a href="#ch-engineering">SKILLS</a><a href="#ch-systems">PROJECTS</a><a href="#ch-journey">CERTIFICATIONS</a><a href="#ch-contact">CONTACT</a>
+      <a class="active" href="#hero">HOME</a><a href="#ch-intro">ABOUT</a><a href="#ch-engineering">ENGINEERING</a><a href="#ch-systems">PROJECTS</a><a href="#ch-research">RESEARCH</a><a href="#ch-contact">CONTACT</a>
     </nav>
-    <a class="hero-connect" href="#ch-contact">LET'S CONNECT <span>↗</span></a>
+    <a class="hero-editorial-connect" href="#ch-contact">LET'S CONNECT <span>↗</span></a>
   </div>
-  <div class="hero-layout">
-    <div class="hero-copy">
-      <p class="hero-kicker"><i></i>CYBER SECURITY <b>/</b> FORENSICS <b>/</b> DEVELOPMENT</p>
-      <h1 class="hero-title">THABANG TONY<span>NGOEPE</span></h1>
-      <p class="hero-role">Digital Forensics &amp; Incident Response <b>|</b><br>Forensic Investigation <b>|</b> Security Engineering</p>
-      <p class="hero-lede">I investigate digital threats, engineer resilient security systems, and build software designed for what comes next.</p>
-      <div class="hero-actions btn-group">
-        <a href="#ch-systems" class="btn btn-primary">VIEW PROJECTS <i class="fas fa-arrow-right"></i></a>
-        <a href="#ch-contact" class="hero-cv">REQUEST CV <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="hero-proof"><span class="hero-proof-line"></span><span>SECURITY · ENGINEERING · INVESTIGATION</span></div>
+
+  <div class="hero-editorial-copy">
+    <p class="hero-kicker"><i></i>SECURITY ENGINEERING <b>/</b> CRYPTOGRAPHY <b>/</b> SYSTEMS</p>
+    <h1 class="hero-title">SECURING<br>TOMORROW.<span>ENGINEERING TRUST TODAY.</span></h1>
+    <p class="hero-role">SECURE SYSTEMS · POST-QUANTUM RESEARCH · SOFTWARE ENGINEERING</p>
+    <p class="hero-lede">I investigate how systems fail, engineer stronger security controls, and build practical technology for a world beyond today's assumptions.</p>
+    <div class="hero-actions btn-group">
+      <a href="#ch-systems" class="btn btn-primary">EXPLORE THE WORK <i class="fas fa-arrow-right"></i></a>
+      <a href="#ch-contact" class="btn btn-outline">START A CONVERSATION <i class="fas fa-arrow-up-right-from-square"></i></a>
     </div>
-    <div class="hero-side-label"><span>ANALYZE</span><span>INVESTIGATE</span><span>SECURE</span><strong>BUILD</strong></div>
+    <div class="hero-proof"><span class="hero-proof-line"></span><span>RESEARCH · ENGINEERING · EVIDENCE</span></div>
   </div>
-  <div class="hero-bottom">
-    <span class="hero-location"><i class="fas fa-location-dot"></i> South Africa · Remote</span>
-    <a class="hero-scroll" href="#ch-intro"><span class="hero-scroll-line"></span><i class="far fa-mouse"></i><span>SCROLL</span></a>
+
+  <div class="hero-art" aria-label="Technology and research image gallery">
+    <button class="hero-art-panel hero-art-mountains" type="button" aria-label="Select connected global infrastructure" aria-pressed="false">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85" alt="Planet Earth at night with illuminated global network connections" fetchpriority="high">
+      <span class="hero-image-caption">01 / CONNECTED SYSTEMS</span>
+    </button>
+    <button class="hero-art-panel hero-art-city" type="button" aria-label="Select advanced computing research" aria-pressed="false">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Close-up of a detailed electronic circuit board" loading="lazy">
+      <span class="hero-image-caption">02 / COMPUTE &amp; CRYPTOGRAPHY</span>
+    </button>
+    <button class="hero-art-panel hero-art-code" type="button" aria-label="Select abstract scientific research" aria-pressed="false">
+      <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=85" alt="Abstract illuminated digital structures and scientific visualisation" loading="lazy">
+      <span class="hero-image-caption">03 / FUTURE SYSTEMS</span>
+    </button>
+    <div class="hero-art-panel hero-art-fg" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-editorial-bottom">
+    <span class="hero-location"><i class="fas fa-location-dot"></i> SOUTH AFRICA · REMOTE</span>
+    <a class="hero-scroll" href="#ch-intro"><span class="hero-scroll-line"></span><i class="far fa-mouse"></i><span>SCROLL TO EXPLORE</span></a>
     <div class="hero-socials"><a href="https://www.linkedin.com/in/tony-n-143420353/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a><a href="https://github.com/hak3du" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a><a href="mailto:thabang.ngoepe@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a></div>
   </div>
 </header>
